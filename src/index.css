@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Civic Monograph Palette: Deep Ashoka Navy & Burnished Sandstone on Alabaster */
+  --color-canvas: #F7F8FA;
+  --color-slate-tint: #ECEFF4;
+  --color-rule: #D9DFE8;
+  --color-navy: #0F223D;
+  --color-navy-mid: #1B365D;
+  --color-sandstone: #B84A1B;
+  --color-sandstone-deep: #953A13;
+  --color-sandstone-soft: #F7EAE3;
+  --color-ink: #121A26;
+  --color-ink-body: #3E4A5C;
+  --color-ink-muted: #616E82;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible {
+    outline: 2px solid var(--color-sandstone);
+    outline-offset: 3px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.archive-row {
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.archive-row:hover {
+  border-color: #B9C4D4;
+}
+
+.editorial-dropcap::first-letter {
+  font-family: var(--font-display);
+  font-size: 3.1rem;
+  font-weight: 700;
+  line-height: 0.9;
+  float: left;
+  margin-right: 0.65rem;
+  margin-top: 0.25rem;
+  color: var(--color-navy);
+}
